@@ -8,6 +8,16 @@ edition = "2024"
 [dev-dependencies]
 criterion = "0.5"
 
+[profile.release]
+debug = true
+
 [[bench]]
 name = "baseline"
 harness = false
+
+[[bench]]
+name = "criterion"
+harness = false
+
+
+
