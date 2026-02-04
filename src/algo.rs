@@ -18,11 +18,21 @@ pub fn slow_dedup(values: &[u64]) -> Vec<u64> {
     out
 }
 
-/// Классическая экспоненциальная реализация без мемоизации — будет медленной на больших n.
+
 pub fn slow_fib(n: u64) -> u64 {
     match n {
         0 => 0,
         1 => 1,
-        _ => slow_fib(n - 1) + slow_fib(n - 2),
+        _ => {
+            let mut a = 0;
+            let mut b = 1;
+            for _ in 2..=n {
+                let c = a + b;
+                a = b;
+                b = c;
+            }
+
+            b
+        },
     }
 }
