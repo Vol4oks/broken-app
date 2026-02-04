@@ -1,23 +1,16 @@
-/// Намеренно низкопроизводительная реализация.
+use std::collections::HashSet;
+
 pub fn slow_dedup(values: &[u64]) -> Vec<u64> {
-    let mut out = Vec::new();
-    for v in values {
-        let mut seen = false;
-        for existing in &out {
-            if existing == v {
-                seen = true;
-                break;
-            }
-        }
-        if !seen {
-            // лишняя копия, хотя можно было пушить значение напрямую
-            out.push(*v);
-            out.sort_unstable(); // бесполезная сортировка на каждой вставке
+    let mut seen = HashSet::with_capacity(values.len());
+    let mut out = Vec::with_capacity(values.len());
+    for &v in values {
+        if seen.insert(v){
+            out.push(v);
         }
     }
+    out.sort();
     out
 }
-
 
 pub fn slow_fib(n: u64) -> u64 {
     match n {
@@ -33,6 +26,6 @@ pub fn slow_fib(n: u64) -> u64 {
             }
 
             b
-        },
+        }
     }
 }
